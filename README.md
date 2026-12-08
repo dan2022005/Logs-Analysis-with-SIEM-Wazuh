@@ -100,8 +100,8 @@ Các Rule ID và level dưới đây là giá trị báo cáo hoặc cấu hình
 <details>
 <summary>Ảnh quá trình chuẩn bị và kiểm thử gốc</summary>
 
-[Dữ liệu kiểm thử — ảnh gốc, cần che thông tin nhạy cảm trước khi công bố](./docs/images/hinh-3-2.png)
-[Quá trình kiểm thử SSH — ảnh gốc, cần che thông tin nhạy cảm trước khi công bố](./docs/images/hinh-3-3.png)
+[Dữ liệu kiểm thử](./docs/images/hinh-3-2.png)
+[Quá trình kiểm thử SSH](./docs/images/hinh-3-3.png)
 
 </details>
 
@@ -124,7 +124,7 @@ Các Rule ID và level dưới đây là giá trị báo cáo hoặc cấu hình
 <details>
 <summary>Ảnh kịch bản kiểm thử gốc</summary>
 
-[Kịch bản DoS — ảnh gốc, cần che thông tin nhạy cảm trước khi công bố](./docs/images/hinh-3-6.png)
+[Kịch bản DoS](./docs/images/hinh-3-6.png)
 
 </details>
 
@@ -163,13 +163,13 @@ Hệ thống cho thấy khả năng tập trung bằng chứng từ nhiều ngu�
 ├── SECURITY.md
 ├── .gitignore
 ├── configs/
-│   ├── wazuh/           # XML mẫu, trích và hiệu chỉnh từ phụ lục
-│   ├── suricata/        # Hướng dẫn thu thập EVE JSON
-│   └── yara/            # Luật kiểm thử vô hại mới
-├── docs/                # Kiến trúc, điều tra, triển khai, đánh giá
-│   └── images/          # Bằng chứng gốc giữ nguyên trên GitHub
-├── scripts/             # Hướng dẫn tích hợp YARA Active Response
-└── use-cases/           # Ba hồ sơ điều tra
+│   ├── wazuh/           
+│   ├── suricata/        
+│   └── yara/            
+├── docs/                
+│   └── images/          
+├── scripts/             
+└── use-cases/          
 ```
 
 - [Thiết kế doanh nghiệp](docs/enterprise-architecture.md)
@@ -197,3 +197,7 @@ Hệ thống cho thấy khả năng tập trung bằng chứng từ nhiều ngu�
 > **Nguồn gốc:** Dựa trên báo cáo Chuyên đề cơ sở năm 2026 của nhóm sinh viên Học viện Kỹ thuật Mật mã (Chương 2, 3 và Phụ lục). Các tài liệu bổ sung và cấu hình hiệu chỉnh là bản hướng dẫn tái triển khai, chưa được chạy thử độc lập. Không công bố bản Word gốc hoặc thông tin cá nhân của thành viên nhóm.
 
 > **Responsible use:** Chỉ kiểm thử trên hệ thống được cấp phép. Không phát hành mẫu mã độc, mật khẩu hoặc log nhạy cảm. Các ảnh là bằng chứng từ báo cáo gốc, cần rà soát thông tin nhận dạng trước khi công khai.
+
+---
+
+> **Lưu ý:** Repository này được tạo ra với mục đích học tập và nghiên cứu.
