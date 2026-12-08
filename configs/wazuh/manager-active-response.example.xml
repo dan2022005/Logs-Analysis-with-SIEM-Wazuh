@@ -1,0 +1,15 @@
+<!-- Disabled until the upstream script is installed and hardened. -->
+<ossec_config>
+  <command>
+    <name>yara_linux</name>
+    <executable>yara.sh</executable>
+    <extra_args>-yara_path /usr/local/bin -yara_rules /var/lib/wazuh-yara/rules/lab-marker.yar</extra_args>
+    <timeout_allowed>no</timeout_allowed>
+  </command>
+  <active-response>
+    <disabled>yes</disabled>
+    <command>yara_linux</command>
+    <location>local</location>
+    <rules_id>100300,100301</rules_id>
+  </active-response>
+</ossec_config>

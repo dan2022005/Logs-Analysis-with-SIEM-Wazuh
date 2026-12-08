@@ -1,0 +1,24 @@
+<!-- Adapted from report appendix; verify IDs and field names locally. -->
+<group name="syscheck,">
+  <rule id="100300" level="7">
+    <if_sid>550</if_sid>
+    <field name="file">^/var/lib/wazuh-yara/samples/</field>
+    <description>Monitored lab file modified.</description>
+  </rule>
+  <rule id="100301" level="7">
+    <if_sid>554</if_sid>
+    <field name="file">^/var/lib/wazuh-yara/samples/</field>
+    <description>Monitored lab file added.</description>
+  </rule>
+</group>
+<group name="yara,">
+  <rule id="108000" level="0">
+    <decoded_as>yara_decoder</decoded_as>
+    <description>YARA grouping rule.</description>
+  </rule>
+  <rule id="108001" level="12">
+    <if_sid>108000</if_sid>
+    <match>wazuh-yara: INFO - Scan result: </match>
+    <description>File $(yara_scanned_file) matched YARA rule $(yara_rule).</description>
+  </rule>
+</group>

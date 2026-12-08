@@ -32,6 +32,25 @@ Project minh họa quy trình SOC từ sự kiện nguồn đến cảnh báo c�
 
 ## 2. Kiến trúc
 
+### 2.1. Kiến trúc doanh nghiệp đề xuất
+
+```mermaid
+flowchart TD
+    Internet --> FW[pfSense Gateway / Firewall]
+    FW --> LAN[VLAN 10 - Internal LAN]
+    FW --> DMZ[VLAN 20 - Services / DMZ]
+    FW --> SOC[VLAN 30 - Security / SOC]
+    IDS[Suricata IDS] --- FW
+    LAN -. Endpoint logs .-> SOC
+    DMZ -. Endpoint logs .-> SOC
+    IDS -. Log forwarding .-> SOC
+    SOC --> W[Wazuh Manager / Indexer / Dashboard]
+```
+
+Mô hình thiết kế từ Chương 2, Hình 2.1 của báo cáo: phân vùng nội bộ, dịch vụ công cộng và vùng giám sát SOC. Chưa có bằng chứng thực nghiệm đầy đủ về pfSense, VLAN hoặc chính sách liên vùng trong Chương 3. Xem [kiến trúc doanh nghiệp](docs/enterprise-architecture.md).
+
+### 2.2. Luồng xử lý trong lab thực tế
+
 ```mermaid
 flowchart TD
     A[Ubuntu Client] --> B[SSH authentication logs]
@@ -66,6 +85,14 @@ Nền tảng ảo hóa: VMware Workstation, mạng NAT VMnet8 theo báo cáo g�
 
 ## 4. Kết quả thực nghiệm
 
+| Use case | Bằng chứng chính | Kết quả quan sát |
+|---|---|---|
+| [SSH authentication](use-cases/ssh-brute-force.md) | auth.log, Dashboard | 5760 / 5763 / 40112 |
+| [Network DoS](use-cases/tcp-syn-flood.md) | EVE JSON, Wireshark, tài nguyên | 86601 / Level 3 |
+| [File detection](use-cases/yara-malware-detection.md) | FIM, Active Response, YARA | 108001 / Level 12 theo cấu hình phụ lục |
+
+Các Rule ID và level dưới đây là giá trị báo cáo hoặc cấu hình phụ lục, không phải cam kết áp dụng cho mọi phiên bản.
+
 ### 4.1. SSH Brute Force — Authentication Log Analysis
 
 **Mục tiêu:** xác minh các sự kiện xác thực thất bại liên tiếp và sự kiện đăng nhập thành công trong lab được cấp phép.
@@ -73,8 +100,8 @@ Nền tảng ảo hóa: VMware Workstation, mạng NAT VMnet8 theo báo cáo g�
 <details>
 <summary>Ảnh quá trình chuẩn bị và kiểm thử gốc</summary>
 
-![Dữ liệu kiểm thử](./docs/images/hinh-3-2.png)
-![Quá trình kiểm thử SSH](./docs/images/hinh-3-3.png)
+[Dữ liệu kiểm thử — ảnh gốc, cần che thông tin nhạy cảm trước khi công bố](./docs/images/hinh-3-2.png)
+[Quá trình kiểm thử SSH — ảnh gốc, cần che thông tin nhạy cảm trước khi công bố](./docs/images/hinh-3-3.png)
 
 </details>
 
@@ -97,7 +124,7 @@ Nền tảng ảo hóa: VMware Workstation, mạng NAT VMnet8 theo báo cáo g�
 <details>
 <summary>Ảnh kịch bản kiểm thử gốc</summary>
 
-![Kịch bản DoS](./docs/images/hinh-3-6.png)
+[Kịch bản DoS — ảnh gốc, cần che thông tin nhạy cảm trước khi công bố](./docs/images/hinh-3-6.png)
 
 </details>
 
@@ -105,7 +132,7 @@ Nền tảng ảo hóa: VMware Workstation, mạng NAT VMnet8 theo báo cáo g�
 ![Bằng chứng gói tin](./docs/images/hinh-3-8.png)
 ![Cảnh báo mạng trên Dashboard](./docs/images/hinh-3-9.png)
 
-Theo báo cáo, Wazuh ghi nhận rule `86601`, level `3`; Suricata nhận diện SYN Flood. Mức CPU quan sát được của Suricata là 110,6% và bộ nhớ 19,7%; đây là ảnh chụp tại một thời điểm, không phải kết quả benchmark. Nhiều IP nguồn giả mạo không đủ để kết luận có nhiều máy tấn công độc lập (DDoS).
+Theo báo cáo, Wazuh ghi nhận rule `86601`, level `3`; Suricata nhận diện SYN Flood. Mức CPU quan sát được của Suricata là 110,6% và bộ nhớ 19,7%; tiến trình ksoftirqd ghi nhận 78,2% CPU. CPU trên 100% có thể phản ánh việc sử dụng nhiều lõi, không tự chứng minh toàn máy đã cạn CPU; đây là ảnh chụp tại một thời điểm, không phải kết quả benchmark. Nhiều IP nguồn giả mạo không đủ để kết luận có nhiều máy tấn công độc lập (DDoS).
 
 ### 4.3. FIM + YARA — File Detection Analysis
 
@@ -128,6 +155,30 @@ Hệ thống cho thấy khả năng tập trung bằng chứng từ nhiều ngu�
 
 ## 6. Tài liệu và dự án liên quan
 
+### Cấu trúc repository
+
+```text
+.
+├── README.md
+├── SECURITY.md
+├── .gitignore
+├── configs/
+│   ├── wazuh/           # XML mẫu, trích và hiệu chỉnh từ phụ lục
+│   ├── suricata/        # Hướng dẫn thu thập EVE JSON
+│   └── yara/            # Luật kiểm thử vô hại mới
+├── docs/                # Kiến trúc, điều tra, triển khai, đánh giá
+│   └── images/          # Bằng chứng gốc giữ nguyên trên GitHub
+├── scripts/             # Hướng dẫn tích hợp YARA Active Response
+└── use-cases/           # Ba hồ sơ điều tra
+```
+
+- [Thiết kế doanh nghiệp](docs/enterprise-architecture.md)
+- [Triển khai và cấu hình](docs/deployment.md)
+- [Nguồn gốc và thay đổi cấu hình](configs/README.md)
+- [YARA Active Response](scripts/README.md)
+- [Checklist trước khi công bố](docs/publication-checklist.md)
+
+
 - [Hướng dẫn điều tra cảnh báo](docs/investigation.md)
 - [Phương pháp kiểm thử và đánh giá](docs/validation.md)
 - [Môi trường và tái triển khai](docs/lab-environment.md)
@@ -143,8 +194,6 @@ Hệ thống cho thấy khả năng tập trung bằng chứng từ nhiều ngu�
 - [Wireshark Documentation](https://www.wireshark.org/docs/)
 - Gupta, R. (2024). *Security Monitoring with Wazuh*. Packt Publishing.
 
+> **Nguồn gốc:** Dựa trên báo cáo Chuyên đề cơ sở năm 2026 của nhóm sinh viên Học viện Kỹ thuật Mật mã (Chương 2, 3 và Phụ lục). Các tài liệu bổ sung và cấu hình hiệu chỉnh là bản hướng dẫn tái triển khai, chưa được chạy thử độc lập. Không công bố bản Word gốc hoặc thông tin cá nhân của thành viên nhóm.
+
 > **Responsible use:** Chỉ kiểm thử trên hệ thống được cấp phép. Không phát hành mẫu mã độc, mật khẩu hoặc log nhạy cảm. Các ảnh là bằng chứng từ báo cáo gốc, cần rà soát thông tin nhận dạng trước khi công khai.
-
----
-
-> **Lưu ý:** Repository này được tạo ra với mục đích học tập và nghiên cứu.

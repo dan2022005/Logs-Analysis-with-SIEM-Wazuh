@@ -1,0 +1,14 @@
+<!-- Merge into existing ossec.conf; example paths, not a full configuration. -->
+<ossec_config>
+  <localfile>
+    <log_format>syslog</log_format>
+    <location>/var/log/auth.log</location>
+  </localfile>
+  <localfile>
+    <log_format>json</log_format>
+    <location>/var/log/suricata/eve.json</location>
+  </localfile>
+  <syscheck>
+    <directories realtime="yes">/var/lib/wazuh-yara/samples</directories>
+  </syscheck>
+</ossec_config>

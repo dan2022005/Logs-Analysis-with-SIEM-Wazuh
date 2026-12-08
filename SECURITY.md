@@ -17,3 +17,7 @@ Use GitHub private vulnerability reporting if enabled. Otherwise request a priva
 ## Scope
 
 Third-party tools retain their respective licenses. This repository does not redistribute their source code in this documentation package. No production security guarantee is made.
+
+## Additional lab safeguards
+
+The proposed enterprise architecture and the tested virtual lab are distinct. Active Response examples are disabled until validated. Review screenshots for credentials; rotate exposed credentials. Do not distribute malware samples, unlicensed third-party rules, private logs or personal identifiers. See [publication checklist](docs/publication-checklist.md).
