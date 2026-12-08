@@ -144,3 +144,7 @@ Hệ thống cho thấy khả năng tập trung bằng chứng từ nhiều ngu�
 - Gupta, R. (2024). *Security Monitoring with Wazuh*. Packt Publishing.
 
 > **Responsible use:** Chỉ kiểm thử trên hệ thống được cấp phép. Không phát hành mẫu mã độc, mật khẩu hoặc log nhạy cảm. Các ảnh là bằng chứng từ báo cáo gốc, cần rà soát thông tin nhận dạng trước khi công khai.
+
+---
+
+> **Lưu ý:** Repository này được tạo ra với mục đích học tập và nghiên cứu.
