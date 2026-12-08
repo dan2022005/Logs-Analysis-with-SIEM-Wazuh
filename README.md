@@ -11,7 +11,6 @@ Dự án thực hành SOC tập trung vào phân tích nhật ký xác thực SS
 
 ![Mô hình lab VMware](docs/images/hinh-3-1.png)
 
-*Mô hình gốc của nhóm. Các Rule ID và cổng 1514/UDP trong hình là chú thích của sơ đồ ban đầu; kết quả điều tra bên dưới sử dụng ID quan sát trên Dashboard. Cổng thực tế chưa được xác minh từ cấu hình gốc.*
 
 | Máy | Hệ điều hành | CPU | RAM |
 |---|---|---|---|
