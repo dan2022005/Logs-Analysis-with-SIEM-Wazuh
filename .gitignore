@@ -1,0 +1,25 @@
+# Thông tin xác thực
+.env
+.env.*
+*.pem
+*.key
+*.p12
+client.keys
+wazuh-install-files.tar
+
+# Nhật ký chưa xử lý
+*.log
+logs/
+
+# Tệp nghi vấn
+malware/
+samples/
+
+# Tệp tạm
+*.tmp
+*.bak
+__pycache__/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
