@@ -1,4 +1,4 @@
-<!-- Merge into existing ossec.conf; example paths, not a full configuration. -->
+<!-- Ghép vào ossec.conf hiện có; đây là đoạn cấu hình mẫu. -->
 <ossec_config>
   <localfile>
     <log_format>syslog</log_format>

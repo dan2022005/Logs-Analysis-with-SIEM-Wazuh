@@ -1,23 +1,7 @@
-# Security Policy
+# Chính sách bảo mật
 
-This repository documents an educational defensive security lab, not a production-ready product.
+Đây là dự án thực hành phòng thủ trong môi trường lab, không phải sản phẩm bảo mật đã được kiểm định.
 
-## Reporting
+Nếu phát hiện thông tin nhạy cảm hoặc lỗi bảo mật, sử dụng chức năng báo cáo riêng tư của GitHub nếu được bật; nếu không, yêu cầu kênh trao đổi riêng trước khi gửi chi tiết.
 
-Use GitHub private vulnerability reporting if enabled. Otherwise request a private contact through an issue without disclosing sensitive details publicly.
-
-## Safe publication and use
-
-- Never commit real credentials, API tokens, raw logs, packet captures containing personal data or malware binaries.
-- Review screenshots, including terminal output, for passwords and identifiers before publishing.
-- Use only authorized isolated lab systems and harmless test artifacts.
-- Validate TLS, access controls and least privilege before deployment.
-- Treat detection results as evidence requiring analyst review, not automatic proof of compromise.
-
-## Scope
-
-Third-party tools retain their respective licenses. This repository does not redistribute their source code in this documentation package. No production security guarantee is made.
-
-## Additional lab safeguards
-
-The proposed enterprise architecture and the tested virtual lab are distinct. Active Response examples are disabled until validated. Review screenshots for credentials; rotate exposed credentials. Do not distribute malware samples, unlicensed third-party rules, private logs or personal identifiers. See [publication checklist](docs/publication-checklist.md).
+Không công bố mật khẩu, khóa API, khóa riêng, mẫu mã độc hoặc nhật ký chứa dữ liệu cá nhân. Chỉ kiểm thử trên hệ thống được cấp phép. Các công cụ và tài liệu bên thứ ba tuân theo giấy phép tương ứng.

@@ -1,4 +1,4 @@
-<!-- Disabled until the upstream script is installed and hardened. -->
+<!-- Mặc định tắt cho đến khi script được cài đặt và kiểm tra an toàn. -->
 <ossec_config>
   <command>
     <name>yara_linux</name>

@@ -1,4 +1,4 @@
-<!-- Adapted from report appendix; validate with wazuh-logtest. -->
+<!-- Hiệu chỉnh từ phụ lục; kiểm tra bằng wazuh-logtest. -->
 <decoder name="yara_decoder">
   <prematch>wazuh-yara:</prematch>
 </decoder>
